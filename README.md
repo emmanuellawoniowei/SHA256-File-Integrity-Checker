@@ -2,29 +2,32 @@
 
 ## Project Overview
 
-This project is a beginner-level cybersecurity tool developed using Python. It calculates SHA-256 cryptographic hashes for files inside a designated test folder. The project demonstrates how even a small modification to a file produces a different SHA-256 hash, making hashing useful for file integrity verification.
+The SHA-256 File Integrity Checker is a Python-based cybersecurity project that uses cryptographic hashing to calculate file fingerprints and monitor file integrity.
+
+It uses the SHA-256 hashing algorithm to generate unique hash values for files in a test folder. When a file is modified, its hash value changes, helping identify unexpected file modifications.
+
+This project demonstrates the importance of cryptographic hashing in file integrity verification.
 
 ## Project Objectives
 
-- Understand cryptographic hashing.
-- Learn how SHA-256 works.
-- Calculate file hashes using Python.
+- Understand the concept of cryptographic hashing.
+- Use Python's `hashlib` library to generate SHA-256 hashes.
 - Read files in binary mode.
 - Process files in 4096-byte chunks.
-- Demonstrate file integrity verification.
-- Handle missing and unreadable files.
+- Detect file modifications by comparing hash values.
+- Handle missing or unreadable files without crashing.
 
 ## Technologies Used
 
-- Python 3
-- hashlib
-- os
-- Git
-- GitHub
-- Visual Studio Code
+- **Programming Language:** Python 3
+- **Hashing Algorithm:** SHA-256
+- **Python Libraries:** `hashlib`, `os`
+- **Code Editor:** Visual Studio Code
+- **Version Control:** Git and GitHub
 
 ## Project Structure
 
+```text
 SHA256-File-Integrity-Checker/
 │
 ├── screenshots/
@@ -41,18 +44,21 @@ SHA256-File-Integrity-Checker/
 ├── hash_checker.py
 │
 └── README.md
+```
 
 ## How to Run the Project
 
 1. Clone this repository.
-2. Open the project folder in VS Code.
+2. Open the project folder in Visual Studio Code.
 3. Make sure Python 3 is installed.
-4. Open the terminal.
+4. Open the terminal in the project folder.
 5. Run the following command:
 
-   python hash_checker.py
+```bash
+python hash_checker.py
+```
 
-The program will calculate and display the SHA-256 hashes of files in test_folder.
+The program will calculate and display the SHA-256 hashes of files inside `test_folder`.
 
 ## Project Demonstration
 
@@ -60,19 +66,20 @@ The program will calculate and display the SHA-256 hashes of files in test_folde
 
 The following screenshot shows the SHA-256 hashes generated for the original test files.
 
-![Initial Hash Results](screenshots/initial hashes.png)
+![Initial Hash Results](screenshots/initial%20hashes.png)
 
 ### File Modification Test
 
-One character was added to file1.txt. The script was executed again to calculate the updated hashes.
-The hash of file1.txt changed, while the hashes of the other unchanged files remained the same.
+One character was added to `file1.txt`. The script was executed again to calculate the updated hashes.
 
-![Modified Hash Results](screenshots/modified hashes.png)
+The hash of `file1.txt` changed, while the hashes of the other unchanged files remained the same.
+
+![Modified Hash Results](screenshots/modified%20hashes.png)
 
 ## Key Learning Outcomes
 
 - Understanding SHA-256 cryptographic hashing.
-- Using Python's hashlib library.
+- Using Python's `hashlib` library.
 - Reading files in binary mode.
 - Processing files in chunks.
 - Understanding file integrity verification.
@@ -81,12 +88,12 @@ The hash of file1.txt changed, while the hashes of the other unchanged files rem
 
 ## Ethical and Legal Disclaimer
 
-This project is designed exclusively to monitor files inside my own test folder.
+This tool is designed for educational purposes and is intended to monitor files within your own test folder.
 
-Scanning or attacking systems you do not own or have explicit permission to test maybe illegal.
+Scanning, accessing, or attacking computer systems, networks, or files that you do not own or do not have explicit written permission to test may be illegal.
 
-Always obtain proper authorization before conducting security testing.
+Always obtain proper authorization before performing cybersecurity testing.
 
 ## Project Status
 
-Completed as a beginner cybersecurity internship exercise.
+Completed as a beginner cybersecurity internship project.
