@@ -59,3 +59,21 @@ def scan_folder(folder):
 if __name__ == "__main__":
     test_folder = "test_folder"
     scan_folder(test_folder)
+
+def build_snapshot(folder):
+    """Build a dictionary of file paths and their SHA-256 hashes."""
+
+    snapshot = {}
+
+    for root, dirs, files in os.walk(folder):
+        for filename in files:
+            filepath = os.path.join(root, filename)
+
+            relative_path = os.path.relpath(filepath, folder)
+
+            file_hash = hash_file(filepath)
+
+            if file_hash is not None:
+                snapshot[relative_path] = file_hash
+
+    return snapshot
