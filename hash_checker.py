@@ -77,6 +77,26 @@ def build_snapshot(folder):
 
     return snapshot
 
+def save_baseline(folder):
+    """Save the folder snapshot to baseline.json."""
+
+    snapshot = build_snapshot(folder)
+
+    try:
+        with open("baseline.json", "w") as file:
+            json.dump(snapshot, file, indent=4)
+
+        print("Baseline saved successfully.")
+        print(f"Files recorded: {len(snapshot)}")
+
+    except OSError as error:
+        print(f"[ERROR] Unable to save baseline: {error}")
+
 if __name__ == "__main__":
     test_folder = "test_folder"
-    scan_folder(test_folder)
+
+    if len(sys.argv) > 1 and sys.argv[1] == "baseline":
+        save_baseline(test_folder)
+
+    else:
+        scan_folder(test_folder)
