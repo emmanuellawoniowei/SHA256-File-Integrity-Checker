@@ -1,5 +1,7 @@
 import hashlib
 import os
+import json
+import sys
 
 def hash_file(path):
     """Calculate the SHA-256 hash of a file."""
@@ -56,9 +58,6 @@ def scan_folder(folder):
     except OSError as error:
         print(f"[ERROR] Unable to scan folder: {error}")
 
-if __name__ == "__main__":
-    test_folder = "test_folder"
-    scan_folder(test_folder)
 
 def build_snapshot(folder):
     """Build a dictionary of file paths and their SHA-256 hashes."""
@@ -77,3 +76,7 @@ def build_snapshot(folder):
                 snapshot[relative_path] = file_hash
 
     return snapshot
+
+if __name__ == "__main__":
+    test_folder = "test_folder"
+    scan_folder(test_folder)
