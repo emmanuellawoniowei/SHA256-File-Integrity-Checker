@@ -92,11 +92,59 @@ def save_baseline(folder):
     except OSError as error:
         print(f"[ERROR] Unable to save baseline: {error}")
 
+
+def check_folder(folder):
+    """Compare the current folder with the saved baseline."""
+
+    try:
+        with open("baseline.json", "r") as file:
+            baseline = json.load(file)
+
+    except FileNotFoundError:
+        print("[ERROR] Baseline file does not exist. Run baseline first.")
+        return
+
+    current = build_snapshot(folder)
+
+    baseline_files = set(baseline.keys())
+    current_files = set(current.keys())
+
+    added = current_files - baseline_files
+    deleted = baseline_files - current_files
+    common = current_files & baseline_files
+
+    modified = []
+
+    for filepath in common:
+        if baseline[filepath] != current[filepath]:
+            modified.append(filepath)
+
+    print("\n===== FILE INTEGRITY CHECK =====")
+
+    print("\nAdded Files:")
+    for filepath in sorted(added):
+        print(filepath)
+
+    print("\nModified Files:")
+    for filepath in sorted(modified):
+        print(filepath)
+
+    print("\nDeleted Files:")
+    for filepath in sorted(deleted):
+        print(filepath)
+
+    if not added and not modified and not deleted:
+        print("\nNo changes detected.")
+
+
 if __name__ == "__main__":
     test_folder = "test_folder"
 
     if len(sys.argv) > 1 and sys.argv[1] == "baseline":
         save_baseline(test_folder)
+
+    elif len(sys.argv) > 1 and sys.argv[1] == "check":
+        check_folder(test_folder)
 
     else:
         scan_folder(test_folder)
