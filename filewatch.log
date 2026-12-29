@@ -1,3 +1,6 @@
 2026-12-29 14:39:00,796 - INFO - File monitoring started.
 2026-12-29 14:39:45,811 - INFO - File modified: file3.txt
 2026-12-29 14:41:05,931 - INFO - File monitoring stopped by user.
+2026-12-29 14:46:31,760 - INFO - File monitoring started.
+2026-12-29 14:47:31,795 - INFO - File added: important.txt
+2026-12-29 14:48:02,345 - INFO - File monitoring stopped by user.

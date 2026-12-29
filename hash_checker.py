@@ -12,6 +12,36 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
+def load_config():
+    """Load monitoring settings from config.json."""
+
+    try:
+        with open("config.json", "r") as file:
+            return json.load(file)
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        print("[WARNING] config.json missing or invalid. Using defaults.")
+        return {
+            "ignore_patterns": ["*.tmp", ".git"],
+            "check_interval": 5
+        }
+
+
+def should_ignore(path, patterns):
+    """Check whether a file or folder matches an ignore pattern."""
+
+    parts = path.replace("\\", "/").split("/")
+
+    for pattern in patterns:
+        if fnmatch.fnmatch(path, pattern):
+            return True
+
+        for part in parts:
+            if fnmatch.fnmatch(part, pattern):
+                return True
+
+    return False
+
 def hash_file(path):
     """Calculate the SHA-256 hash of a file."""
 
@@ -69,15 +99,30 @@ def scan_folder(folder):
 
 
 def build_snapshot(folder):
-    """Build a dictionary of file paths and their SHA-256 hashes."""
+    """Build a dictionary of file paths and hashes, excluding ignored paths."""
 
     snapshot = {}
+    config = load_config()
+    ignore_patterns = config.get("ignore_patterns", [])
 
     for root, dirs, files in os.walk(folder):
+
+        relative_root = os.path.relpath(root, folder)
+
+        dirs[:] = [
+            directory for directory in dirs
+            if not should_ignore(
+                os.path.join(relative_root, directory),
+                ignore_patterns
+            )
+        ]
+
         for filename in files:
             filepath = os.path.join(root, filename)
-
             relative_path = os.path.relpath(filepath, folder)
+
+            if should_ignore(relative_path, ignore_patterns):
+                continue
 
             file_hash = hash_file(filepath)
 
@@ -85,6 +130,7 @@ def build_snapshot(folder):
                 snapshot[relative_path] = file_hash
 
     return snapshot
+
 
 def save_baseline(folder):
     """Save the folder snapshot to baseline.json."""
@@ -209,7 +255,9 @@ if __name__ == "__main__":
         check_folder(test_folder)
 
     elif len(sys.argv) > 1 and sys.argv[1] == "watch":
-        watch_folder(test_folder)
+        config = load_config()
+        interval = config.get("check_interval", 5)
+        watch_folder(test_folder, interval)
 
     else:
         scan_folder(test_folder)
