@@ -146,7 +146,60 @@ def check_folder(folder):
         print("\nNo changes detected.")
 
 
+def watch_folder(folder, interval=5):
+    """Continuously monitor a folder for file changes."""
+
+    print("\n===== FILEWATCH MONITOR STARTED =====")
+    print(f"Monitoring folder: {folder}")
+    print(f"Check interval: {interval} seconds")
+    print("Press Ctrl+C to stop monitoring.\n")
+
+    previous = build_snapshot(folder)
+
+    logging.info("File monitoring started.")
+
+    try:
+        while True:
+            time.sleep(interval)
+
+            current = build_snapshot(folder)
+
+            previous_files = set(previous.keys())
+            current_files = set(current.keys())
+
+            added = current_files - previous_files
+            deleted = previous_files - current_files
+            common = previous_files & current_files
+
+            modified = []
+
+            for filepath in common:
+                if previous[filepath] != current[filepath]:
+                    modified.append(filepath)
+
+            for filepath in sorted(added):
+                message = f"File added: {filepath}"
+                print(f"[ALERT] {message}")
+                logging.info(message)
+
+            for filepath in sorted(modified):
+                message = f"File modified: {filepath}"
+                print(f"[ALERT] {message}")
+                logging.info(message)
+
+            for filepath in sorted(deleted):
+                message = f"File deleted: {filepath}"
+                print(f"[ALERT] {message}")
+                logging.info(message)
+
+            previous = current
+
+    except KeyboardInterrupt:
+        print("\nFileWatch stopped safely.")
+        logging.info("File monitoring stopped by user.")
+
 if __name__ == "__main__":
+
     test_folder = "test_folder"
 
     if len(sys.argv) > 1 and sys.argv[1] == "baseline":
@@ -154,6 +207,9 @@ if __name__ == "__main__":
 
     elif len(sys.argv) > 1 and sys.argv[1] == "check":
         check_folder(test_folder)
+
+    elif len(sys.argv) > 1 and sys.argv[1] == "watch":
+        watch_folder(test_folder)
 
     else:
         scan_folder(test_folder)
