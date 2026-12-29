@@ -2,6 +2,15 @@ import hashlib
 import os
 import json
 import sys
+import time
+import logging
+import fnmatch
+
+logging.basicConfig(
+    filename="filewatch.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
 
 def hash_file(path):
     """Calculate the SHA-256 hash of a file."""

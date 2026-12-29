@@ -1,0 +1,10 @@
+{
+    "ignore_patterns": [
+        "*.tmp",
+        ".git",
+        ".venv",
+        "__pycache__",
+        ".pytest_cache"
+    ],
+    "check_interval": 5
+}
