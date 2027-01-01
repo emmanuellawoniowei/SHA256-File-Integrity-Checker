@@ -54,22 +54,29 @@ def hash_file(path):
 
                 if not chunk:
                     break
+
                 sha256.update(chunk)
 
         return sha256.hexdigest()
 
     except FileNotFoundError:
-        print(f"[ERROR] File not found: {path}")
+        message = f"File disappeared during scanning: {path}"
+        print(f"[WARNING] {message}")
+        logging.warning(message)
         return None
 
     except PermissionError:
-        print(f"[ERROR] Permission denied: {path}")
+        message = f"Permission denied: {path}"
+        print(f"[WARNING] {message}")
+        logging.warning(message)
         return None
 
     except OSError as error:
-        print(f"[ERROR] Unable to read file: {error}")
+        message = f"Unable to read file {path}: {error}"
+        print(f"[WARNING] {message}")
+        logging.error(message)
         return None
-
+    
 
 def scan_folder(folder):
     """Calculate and display hashes of files in a folder."""
@@ -105,7 +112,15 @@ def build_snapshot(folder):
     config = load_config()
     ignore_patterns = config.get("ignore_patterns", [])
 
-    for root, dirs, files in os.walk(folder):
+    def handle_scan_error(error):
+        message = f"Directory scanning error: {error}"
+        print(f"[WARNING] {message}")
+        logging.error(message)
+
+    for root, dirs, files in os.walk(
+        folder,
+        onerror=handle_scan_error
+    ):
 
         relative_root = os.path.relpath(root, folder)
 

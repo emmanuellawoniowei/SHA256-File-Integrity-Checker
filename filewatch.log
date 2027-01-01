@@ -4,3 +4,27 @@
 2026-12-29 14:46:31,760 - INFO - File monitoring started.
 2026-12-29 14:47:31,795 - INFO - File added: important.txt
 2026-12-29 14:48:02,345 - INFO - File monitoring stopped by user.
+2027-01-01 19:48:28,129 - INFO - File monitoring started.
+2027-01-01 19:49:08,155 - INFO - File modified: file1.txt
+2027-01-01 19:49:13,159 - INFO - File modified: file1.txt
+2027-01-01 19:49:48,179 - INFO - File deleted: file4.txt
+2027-01-01 19:52:58,270 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:52:58,273 - INFO - File deleted: file2.txt
+2027-01-01 19:53:03,274 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:08,278 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:13,282 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:18,285 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:23,289 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:28,292 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:33,295 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:38,299 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:43,303 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:48,306 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:53,310 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:53:58,314 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:54:03,317 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:54:08,322 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:54:13,330 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:54:18,334 - WARNING - Permission denied: test_folder/file2.txt
+2027-01-01 19:54:23,339 - INFO - File added: file2.txt
+2027-01-01 19:56:35,808 - INFO - File monitoring stopped by user.
